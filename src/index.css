@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Emphasis styles for form fields */
+.form-emphasis input[type="text"],
+.form-emphasis input[type="number"],
+.form-emphasis input[type="date"],
+.form-emphasis input[type="email"],
+.form-emphasis select,
+.form-emphasis textarea {
+  @apply border-2 border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 rounded-md shadow-sm bg-white;
+}
+
+.form-emphasis label {
+  @apply text-gray-800 font-semibold;
+}
+
+.form-emphasis .section-card {
+  @apply bg-white border-2 border-gray-200 rounded-md shadow;
+}
+
+.form-emphasis .section-title {
+  @apply text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide;
+}
+
+/* 3D Cube styles for the login logo */
+.scene {
+  width: 180px;            /* أكبر قليلاً */
+  height: 180px;
+  perspective: 800px;      /* عمق المنظور */
+}
+
+/* Small variant for header/sidebar */
+.scene--sm {
+  width: 40px;
+  height: 40px;
+  perspective: 500px;
+}
+
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: cube-rotate 8s linear infinite; /* دوران كامل */
+}
+
+/* Small cube keeps same speed; can change if needed */
+.cube--sm { animation-duration: 7s; }
+
+.cube__face {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 12px;           /* داخل مكعب بزوايا خفيفة */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15), inset 0 0 0 4px rgba(37, 99, 235, 0.15);
+  overflow: hidden;
+}
+
+/* Small faces size */
+.scene--sm .cube__face {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12), inset 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+/* Small image fit */
+.scene--sm .cube__face img {
+  width: 80%;
+  height: 80%;
+}
+
+/* Positioning faces - large */
+/* نصف طول الحافة = 90px لأن الوجه 180px */
+.cube__face--front  { transform: rotateY(   0deg) translateZ(90px); }
+.cube__face--back   { transform: rotateY( 180deg) translateZ(90px); }
+.cube__face--right  { transform: rotateY(  90deg) translateZ(90px); }
+.cube__face--left   { transform: rotateY( -90deg) translateZ(90px); }
+.cube__face--top    { transform: rotateX(  90deg) translateZ(90px); }
+.cube__face--bottom { transform: rotateX( -90deg) translateZ(90px); }
+
+/* Positioning faces - small */
+/* نصف طول الحافة = 20px لأن الوجه 40px */
+.scene--sm .cube__face--front  { transform: rotateY(   0deg) translateZ(20px); }
+.scene--sm .cube__face--back   { transform: rotateY( 180deg) translateZ(20px); }
+.scene--sm .cube__face--right  { transform: rotateY(  90deg) translateZ(20px); }
+.scene--sm .cube__face--left   { transform: rotateY( -90deg) translateZ(20px); }
+.scene--sm .cube__face--top    { transform: rotateX(  90deg) translateZ(20px); }
+.scene--sm .cube__face--bottom { transform: rotateX( -90deg) translateZ(20px); }
+
+.cube__face img {
+  width: 80%;                   /* الشعار كبير داخل الوجه */
+  height: 80%;
+  object-fit: contain;
+}
+
+/* ضبط مواقع الأوجه في الفراغ */
+/* نصف طول الحافة = 90px لأن الوجه 180px */
+.cube__face--front  { transform: rotateY(   0deg) translateZ(90px); }
+.cube__face--back   { transform: rotateY( 180deg) translateZ(90px); }
+.cube__face--right  { transform: rotateY(  90deg) translateZ(90px); }
+.cube__face--left   { transform: rotateY( -90deg) translateZ(90px); }
+.cube__face--top    { transform: rotateX(  90deg) translateZ(90px); }
+.cube__face--bottom { transform: rotateX( -90deg) translateZ(90px); }
+
+@keyframes cube-rotate {
+  0%   { transform: rotateX(-20deg) rotateY(0deg); }
+  25%  { transform: rotateX(-20deg) rotateY(90deg); }
+  50%  { transform: rotateX(-20deg) rotateY(180deg); }
+  75%  { transform: rotateX(-20deg) rotateY(270deg); }
+  100% { transform: rotateX(-20deg) rotateY(360deg); }
+}
+
+/* soft shadow under the cube */
+.cube-shadow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -12px;                 /* أسفل المكعب قليلاً */
+  width: 120px;
+  height: 24px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.05) 60%, rgba(0,0,0,0) 70%);
+  filter: blur(2px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-area, .printable-area * {
+    visibility: visible;
+  }
+  .printable-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

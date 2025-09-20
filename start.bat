@@ -1,0 +1,1 @@
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& 'c:\Users\Toossar\Desktop\gecometo_-_complete_business_management_system_ue130o_alphaproject\run-all.ps1' -Port 5174"
